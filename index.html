@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tuition Tracker - Secure login for teachers to manage students and classes.">
+  <title>Login | Tuition Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/login.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <!-- Login Page -->
+  <main class="login-page" id="loginPage">
+    <div class="login-card">
+      <!-- Logo & Branding -->
+      <div class="login-card__logo">
+        <div class="login-card__logo-icon">
+          <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+        </div>
+        <h1 class="login-card__title">Tuition Tracker</h1>
+        <p class="login-card__subtitle">Manage your students with ease</p>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginPanel" tabindex="0">
+          <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Sign In
+        </button>
+        <button class="auth-tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="signupPanel" tabindex="0">
+          <i class="fas fa-user-plus" aria-hidden="true"></i> Sign Up
+        </button>
+      </div>
+
+      <!-- ═══════ LOGIN PANEL ═══════ -->
+      <div class="auth-panel active" id="loginPanel" role="tabpanel">
+        <!-- Error Message -->
+        <div class="form-error" id="loginError" role="alert">
+          <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+          <span id="loginErrorText">Invalid email or password</span>
+        </div>
+
+        <form id="loginForm" autocomplete="on">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" id="loginEmail" class="has-icon" placeholder="Enter your email" required
+                autocomplete="email" maxlength="100">
+              <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="loginPassword" class="has-icon" placeholder="Enter your password" required
+                autocomplete="current-password" maxlength="50">
+              <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+            <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+            Sign In
+          </button>
+        </form>
+      </div>
+
+      <!-- ═══════ SIGNUP PANEL ═══════ -->
+      <div class="auth-panel" id="signupPanel" role="tabpanel" hidden>
+        <!-- Error Message -->
+        <div class="form-error" id="signupError" role="alert">
+          <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+          <span id="signupErrorText">Please fill in all fields</span>
+        </div>
+
+        <form id="signupForm" autocomplete="on">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="signupName" class="has-icon" placeholder="Enter your name" required
+                autocomplete="name" maxlength="60">
+              <i class="fas fa-user input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" id="signupEmail" class="has-icon" placeholder="Enter your email" required
+                autocomplete="email" maxlength="100">
+              <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="signupPassword" class="has-icon" placeholder="Create a password" required
+                autocomplete="new-password" maxlength="50" minlength="4">
+              <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupConfirmPassword">Confirm Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="signupConfirmPassword" class="has-icon" placeholder="Confirm your password"
+                required autocomplete="new-password" maxlength="50">
+              <i class="fas fa-shield-alt input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="signupBtn">
+            <i class="fas fa-user-plus" aria-hidden="true"></i>
+            Create Account
+          </button>
+        </form>
+
+        <p class="auth-hint">
+          Already have an account? Use the Sign In tab.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>

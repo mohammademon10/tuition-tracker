@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tuition Tracker - Add or edit a student.">
+  <title>Add Student | Tuition Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar__brand">
+      <div class="navbar__brand-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+      <span>Tuition Tracker</span>
+    </a>
+    <div class="navbar__actions">
+      <a href="dashboard.html" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back
+      </a>
+    </div>
+  </nav>
+
+  <!-- Add / Edit Student Form -->
+  <main class="page-wrapper">
+    <div class="page-header">
+      <h1 class="page-header__title" id="pageTitle">Add New Student</h1>
+      <p class="page-header__subtitle" id="pageSubtitle">Fill in the student details below</p>
+    </div>
+
+    <div class="form-card">
+      <form id="studentForm">
+        <div class="form-group">
+          <label for="studentName">Student Name <span style="color:var(--danger);">*</span></label>
+          <div class="input-wrapper">
+            <input type="text" id="studentName" class="has-icon" placeholder="Enter student name" required maxlength="100">
+            <i class="fas fa-user input-icon" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentSubject">Subject <span style="color:var(--danger);">*</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="studentSubject" class="has-icon" placeholder="e.g. Mathematics" required maxlength="80">
+              <i class="fas fa-book input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="studentMonth">Month <span style="color:var(--danger);">*</span></label>
+            <div class="input-wrapper">
+              <select id="studentMonth" class="has-icon" required>
+                <option value="">Select Month</option>
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+              </select>
+              <i class="fas fa-calendar input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentFee">Monthly Fee (৳) <span style="color:var(--danger);">*</span></label>
+            <div class="input-wrapper">
+              <input type="number" id="studentFee" class="has-icon" placeholder="e.g. 2000" min="0" max="999999" required>
+              <i class="fas fa-wallet input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="studentDays">Total Teaching Days <span style="color:var(--danger);">*</span></label>
+            <div class="input-wrapper">
+              <input type="number" id="studentDays" class="has-icon" placeholder="e.g. 12" min="1" max="31" required>
+              <i class="fas fa-calendar-day input-icon" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div class="form-error" id="formError" role="alert">
+          <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+          <span id="formErrorText">Please fill in all required fields.</span>
+        </div>
+
+        <div class="form-actions">
+          <a href="dashboard.html" class="btn btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Cancel</a>
+          <button type="submit" class="btn btn-primary" id="saveBtn">
+            <i class="fas fa-save" aria-hidden="true"></i> Save Student
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

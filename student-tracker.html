@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tuition Tracker - Track individual student's classes.">
+  <title>Student Tracker | Tuition Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/tracker.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar__brand">
+      <div class="navbar__brand-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+      <span>Tuition Tracker</span>
+    </a>
+    <div class="navbar__actions">
+      <a href="dashboard.html" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Dashboard
+      </a>
+    </div>
+  </nav>
+
+  <!-- Tracker Content -->
+  <main class="tracker-page">
+
+    <!-- Student Header -->
+    <div class="tracker-header" id="trackerHeader">
+      <div class="tracker-header__top">
+        <h1 class="tracker-header__name" id="trackerName">Student Name</h1>
+        <div class="tracker-header__actions">
+          <button class="btn btn-sm" id="printBtn" title="Print tracker" aria-label="Print tracker">
+            <i class="fas fa-print" aria-hidden="true"></i> Print
+          </button>
+          <button class="btn btn-sm" id="downloadBtn" title="Download as PDF" aria-label="Download as PDF">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+          </button>
+          <button class="btn btn-sm" id="resetTrackerBtn" title="Reset tracker data" aria-label="Reset tracker data">
+            <i class="fas fa-undo" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+      </div>
+      <div class="tracker-header__details">
+        <div class="tracker-header__detail">
+          <div class="tracker-header__detail-label">Subject</div>
+          <div class="tracker-header__detail-value" id="trackerSubject">—</div>
+        </div>
+        <div class="tracker-header__detail">
+          <div class="tracker-header__detail-label">Month</div>
+          <div class="tracker-header__detail-value" id="trackerMonth">—</div>
+        </div>
+        <div class="tracker-header__detail">
+          <div class="tracker-header__detail-label">Fee</div>
+          <div class="tracker-header__detail-value" id="trackerFee">৳0</div>
+        </div>
+        <div class="tracker-header__detail">
+          <div class="tracker-header__detail-label">Total Days</div>
+          <div class="tracker-header__detail-value" id="trackerDays">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-row" id="summaryRow">
+      <div class="summary-card summary-card--total">
+        <div class="summary-card__value" id="sumTotal">0</div>
+        <div class="summary-card__label">Total Class</div>
+      </div>
+      <div class="summary-card summary-card--done">
+        <div class="summary-card__value" id="sumDone">0</div>
+        <div class="summary-card__label">Completed</div>
+      </div>
+      <div class="summary-card summary-card--absent">
+        <div class="summary-card__value" id="sumAbsent">0</div>
+        <div class="summary-card__label">Absent</div>
+      </div>
+      <div class="summary-card summary-card--cancel">
+        <div class="summary-card__value" id="sumCancel">0</div>
+        <div class="summary-card__label">Cancelled</div>
+      </div>
+      <div class="summary-card summary-card--pending">
+        <div class="summary-card__value" id="sumPending">0</div>
+        <div class="summary-card__label">Remaining</div>
+      </div>
+    </div>
+
+    <!-- Tracker Table -->
+    <div class="tracker-table-wrapper">
+      <div class="tracker-table-toolbar">
+        <h3><i class="fas fa-table" style="margin-right:8px; color:var(--primary);" aria-hidden="true"></i>Class Schedule</h3>
+        <button class="btn btn-primary btn-sm" id="saveTrackerBtn">
+          <i class="fas fa-save" aria-hidden="true"></i> Save
+        </button>
+      </div>
+      <table class="tracker-table" id="trackerTable">
+        <thead>
+          <tr>
+            <th>Class No</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="trackerBody">
+          <!-- Rows injected by JS -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-overlay" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal">
+      <div class="modal__icon modal__icon--warning"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
+      <h3 class="modal__title" id="resetModalTitle">Reset Tracker</h3>
+      <p class="modal__text">This will reset all class dates and statuses to default. Continue?</p>
+      <div class="modal__actions">
+        <button class="btn btn-secondary" id="resetCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="resetConfirmBtn"><i class="fas fa-undo" aria-hidden="true"></i> Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/tracker.js"></script>
+</body>
+</html>
